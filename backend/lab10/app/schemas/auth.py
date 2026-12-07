@@ -1,5 +1,6 @@
-from pydantic import BaseModel, EmailStr, Field, field_validator
 from uuid import UUID
+
+from pydantic import BaseModel, EmailStr, Field, field_validator
 
 
 class RegisterRequest(BaseModel):

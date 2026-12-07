@@ -6,7 +6,7 @@ from sqlalchemy import func, select
 
 from app.core.auth import CurrentUser, require_librarian
 from app.core.dependencies import Database
-from app.models import Book, Loan, Profile
+from app.models import Book, Loan
 from app.schemas.loan_request import LoanRequest
 from app.schemas.loans import LoanRead
 

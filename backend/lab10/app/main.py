@@ -1,9 +1,9 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.core.middleware import RequestTimingMiddleware
 from app.config import settings
-from app.routers import authors, auth, books, health, loans, profiles
+from app.core.middleware import RequestTimingMiddleware
+from app.routers import auth, authors, books, health, loans, profiles
 
 
 def create_app() -> FastAPI:

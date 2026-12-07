@@ -1,8 +1,13 @@
+from typing import TYPE_CHECKING
+
 from sqlalchemy import BigInteger, String, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
 from app.models.book import book_genres
+
+if TYPE_CHECKING:
+    from app.models.book import Book
 
 
 class Genre(Base):

@@ -5,12 +5,12 @@ from uuid import UUID, uuid4
 from sqlalchemy import (
     BigInteger,
     CheckConstraint,
+    Column,
     DateTime,
     ForeignKey,
     SmallInteger,
     String,
     Table,
-    Column,
     Uuid,
     func,
 )

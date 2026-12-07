@@ -1,17 +1,15 @@
 from typing import Annotated
 from uuid import UUID
 
-from fastapi import APIRouter, HTTPException, Query, Response, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
 from sqlalchemy import func, select
-from sqlalchemy.orm import selectinload
 
 from app.core.auth import LibrarianUser
 from app.core.dependencies import Database, get_pagination
-from app.models import Author, Book, Loan
-from app.routers.books import as_book_read
+from app.models import Author, Book
+from app.routers.books import as_book_read, book_query
 from app.schemas.authors import AuthorCreate, AuthorRead, AuthorUpdate
 from app.schemas.pagination import Page, PaginationParams
-from app.routers.books import book_query
 
 router = APIRouter(prefix="/authors", tags=["authors"])
 Pagination = Annotated[PaginationParams, Depends(get_pagination)]
