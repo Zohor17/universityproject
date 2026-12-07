@@ -1,0 +1,76 @@
+name: BookNest labs CI
+
+on:
+  push:
+    branches: ["lab-*", "main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: booknest
+          POSTGRES_USER: booknest
+          POSTGRES_PASSWORD: booknest
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U booknest -d booknest"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql+psycopg://booknest:booknest@localhost:5432/booknest
+      JWT_SECRET: ci-only-secret-with-at-least-thirty-two-characters
+      CORS_ORIGINS: http://localhost:5173
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -r requirements.txt
+        working-directory: backend/lab10
+      - run: alembic upgrade head
+        working-directory: backend/lab10
+      - run: ruff check app migrations tests
+        working-directory: backend/lab10
+      - run: pytest -q
+        working-directory: backend/lab10
+
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.22.0"
+      - run: npm install --no-audit --no-fund
+        working-directory: frontend/lab10
+      - run: npm test
+        working-directory: frontend/lab10
+      - run: npm run build
+        working-directory: frontend/lab10
+
+  containers:
+    runs-on: ubuntu-latest
+    env:
+      POSTGRES_DB: booknest
+      POSTGRES_USER: booknest
+      POSTGRES_PASSWORD: ci-only-password
+      DATABASE_URL: postgresql+psycopg://booknest:ci-only-password@db:5432/booknest
+      JWT_SECRET: ci-only-secret-with-at-least-thirty-two-characters
+      CORS_ORIGINS: http://localhost:8080
+      DOMAIN: booknest.example.com
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose -f infra/lab11/docker-compose.yml config --quiet
+      - run: docker compose -f infra/lab12/docker-compose.prod.yml config --quiet
+      - run: docker compose -f infra/lab11/docker-compose.yml up --build --wait --wait-timeout 180
+      - run: curl --fail --retry 10 --retry-connrefused --retry-delay 2 http://localhost:8080/
+      - run: curl --fail --retry 10 --retry-connrefused --retry-delay 2 http://localhost:8080/api/v1/books
+      - if: always()
+        run: docker compose -f infra/lab11/docker-compose.yml down --volumes
