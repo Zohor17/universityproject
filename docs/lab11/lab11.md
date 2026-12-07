@@ -13,7 +13,8 @@
 
 - [x] Подготовлены compose, Dockerfiles, Nginx, CI workflow и `.env.example`.
 - [x] GitHub Actions прошёл backend/frontend проверки и сборку API и web Docker-образов.
-- [ ] Выполнить `docker compose config` и `docker compose up --build`.
-- [ ] Проверить healthcheck, единственный опубликованный порт и данные после перезапуска БД.
+- [x] CI проверил конфигурации Compose для ЛР 11 и ЛР 12, поднял dev-стек и дождался healthcheck всех сервисов.
+- [x] CI получил успешные ответы сайта (`/`) и API (`/api/v1/books`) через Nginx.
+- [ ] На локальной машине проверить перезапуск БД с сохранением данных в named volume.
 
-Docker Compose локально не запускался; успешная сборка отдельных образов в CI не заменяет проверку запуска полного Compose-стека. [Успешный запуск GitHub Actions](https://github.com/Zohor17/universityproject/actions/runs/47816395105).
+Полный стек запускался в GitHub Actions; локальный запуск и сохранение данных после перезапуска БД вручную не проверялись. [Успешный запуск GitHub Actions](https://github.com/Zohor17/universityproject/actions/runs/47820689860).
