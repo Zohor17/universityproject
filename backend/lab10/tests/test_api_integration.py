@@ -11,7 +11,7 @@ client = TestClient(app)
 
 
 def unique_email() -> str:
-    return f"reader-{uuid4().hex}@example.test"
+    return f"reader-{uuid4().hex}@example.com"
 
 
 def register_reader(email: str | None = None) -> dict[str, str]:
