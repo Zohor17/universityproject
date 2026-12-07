@@ -57,7 +57,7 @@ api.interceptors.response.use(
   (response) => response,
   async (error: AxiosError) => {
     const config = error.config as RetriableConfig | undefined;
-    if (error.response?.status !== 401 || !canRefreshRequest(config) || !refreshToken) {
+    if (!config || error.response?.status !== 401 || !canRefreshRequest(config) || !refreshToken) {
       return Promise.reject(toApiError(error));
     }
     config._retry = true;
