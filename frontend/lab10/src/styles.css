@@ -1,0 +1,41 @@
+:root {
+  color: #20302c;
+  background: #f5f2eb;
+  font-family: system-ui, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: 0.6; }
+:focus-visible { outline: 3px solid #126b57; outline-offset: 3px; }
+
+.app-shell { display: flex; min-height: 100vh; flex-direction: column; }
+.site-header, .catalog, .site-footer { width: min(100% - 2rem, 72rem); margin-inline: auto; }
+.site-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.5rem; border-bottom: 1px solid #c8c3b8; }
+.brand { color: #174c3d; font-size: 1.6rem; font-weight: 800; text-decoration: none; }
+.login-form, .account-summary, .filters { display: flex; flex-wrap: wrap; align-items: end; gap: 0.75rem; }
+.login-form label, .filters label { display: grid; gap: 0.3rem; }
+input { max-width: 100%; padding: 0.55rem; border: 1px solid #777; border-radius: 0.35rem; }
+button { padding: 0.6rem 0.9rem; border: 0; border-radius: 0.35rem; color: #fff; background: #174c3d; }
+.catalog { flex: 1; padding-block: 2rem; }
+.catalog-heading { margin-bottom: 1.5rem; }
+.catalog-heading h1 { margin-bottom: 0.35rem; }
+.filters { align-items: end; margin-bottom: 1.5rem; }
+.filters input[type="search"] { width: min(28rem, 100%); }
+.filters .checkbox-label { display: flex; align-items: center; }
+.book-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; padding: 0; list-style: none; }
+.book-card { display: flex; border: 1px solid #c8c3b8; border-radius: 0.75rem; background: #fff; }
+.book-card article { display: flex; width: 100%; flex-direction: column; padding: 1rem; }
+.book-card h2 { margin-top: 0; }
+.book-card button { align-self: start; margin-top: auto; }
+.message { padding: 0.8rem; border-left: 4px solid #174c3d; background: #e4eee9; }
+.message-error { border-color: #a52222; color: #721818; background: #f8e8e5; }
+.site-footer { padding-block: 1.5rem; border-top: 1px solid #c8c3b8; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto; animation-duration: 0.01ms; transition-duration: 0.01ms; }
+}
