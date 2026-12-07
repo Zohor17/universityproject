@@ -12,8 +12,8 @@
 ### Проверка
 
 - [x] Подготовлены тестовые сценарии API и клиента.
-- [ ] Запустить `pytest -q`, `ruff check app migrations tests`, `npm test` и `npm run build`.
+- [x] GitHub Actions прошёл: миграции, Ruff, 8 API-тестов, 2 клиентских теста и production build.
 - [ ] Проверить авторизацию, refresh и выдачу через браузер с работающей PostgreSQL.
 - [ ] Сохранить фактический Lighthouse/Network результат интеграции.
 
-Требуются Node.js и мигрированная PostgreSQL; в текущей среде эти проверки не запускались.
+В локальной среде Python и Node.js не запускались; автоматическая проверка выполнена GitHub Actions: [успешный запуск](https://github.com/Zohor17/universityproject/actions/runs/47816395105). Браузерный сценарий и Lighthouse требуют отдельной ручной проверки.

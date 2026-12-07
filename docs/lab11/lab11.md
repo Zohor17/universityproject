@@ -12,8 +12,8 @@
 ### Проверка
 
 - [x] Подготовлены compose, Dockerfiles, Nginx, CI workflow и `.env.example`.
+- [x] GitHub Actions прошёл backend/frontend проверки и сборку API и web Docker-образов.
 - [ ] Выполнить `docker compose config` и `docker compose up --build`.
 - [ ] Проверить healthcheck, единственный опубликованный порт и данные после перезапуска БД.
-- [ ] Проверить успешный прогон GitHub Actions.
 
-Docker локально не запускался; CI станет фактической проверкой после отправки ветки.
+Docker Compose локально не запускался; успешная сборка отдельных образов в CI не заменяет проверку запуска полного Compose-стека. [Успешный запуск GitHub Actions](https://github.com/Zohor17/universityproject/actions/runs/47816395105).
